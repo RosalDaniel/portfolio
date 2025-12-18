@@ -1,0 +1,108 @@
+<!-- views/index.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= name %> - Portfolio</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <script type="module">
+      import Chatbot from "https://cdn.jsdelivr.net/npm/flowise-embed/dist/web.js"
+      Chatbot.init({
+          chatflowid: "196b59c0-3572-4a36-b310-ebb09de5e65e",
+          apiHost: "https://cloud.flowiseai.com",
+      })
+  </script>
+
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="ai-badge">AI</div>
+    <h1 class="name"><%= name %></h1>
+    <p class="subtitle"><%= subtitle %></p>
+    <h2 class="tagline">
+      <%= tagline1 %><br>
+      <%= tagline2 %>
+    </h2>
+  </section>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="#home" class="active">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#services">SERVICES</a>
+    <a href="#portfolio">PORTFOLIO</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2 class="section-title">ABOUT</h2>
+    <div class="about-content">
+      <div class="about-image">
+        <div class="placeholder-image">
+          <%= aboutName %>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="intro"><strong>Hello! I'm <%= aboutName %>.</strong> <%= aboutText %></p>
+        <p><%= experience %></p>
+        <p><strong>Expertise spans:</strong> <%= expertise %> Let's work together to bring your next big idea to life.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <h2 class="section-title">SERVICES & EXPERTISE</h2>
+    <div class="services-grid">
+      <% services.forEach(service => { %>
+        <div class="service-card">
+          <div class="service-icon"><%= service.icon %></div>
+          <h3><%= service.title %></h3>
+          <p><%= service.description %></p>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="portfolio">
+    <h2 class="section-title">PORTFOLIO</h2>
+    <div class="portfolio-grid">
+      <% portfolio.forEach(item => { %>
+        <div class="portfolio-card" style="background-color: #2196F3">
+          <h3><%= item.title %></h3>
+          <p><%= item.subtitle %></p>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2 class="section-title">CONTACT</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="Name" required>
+      <input type="email" placeholder="Email" required>
+      <textarea placeholder="Message" rows="5" required></textarea>
+      <button type="submit">SEND</button>
+    </form>
+    <div class="contact-info">
+      <div class="social-icons">
+      </div>
+      <p><a href="mailto:<%= email %>" style="color: #2196F3; text-decoration: none; font-weight: 500; transition: color 0.3s;"><%= email %></a></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© <%= year %> <%= aboutName %>. All rights reserved.</p>
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>
